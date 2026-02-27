@@ -1,0 +1,10 @@
+<h1>Checkout</h1>
+
+<p><a href="{% url 'cart_detail' %}">← Sepete dön</a></p>
+
+<form method="post">
+  {% csrf_token %}
+  <label>Adres:</label><br>
+  <textarea name="address" rows="4" cols="40"></textarea><br><br>
+  <button type="submit">Siparişi Oluştur</button>
+</form>

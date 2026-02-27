@@ -1,0 +1,23 @@
+<h1>Sipariş #{{ order.id }}</h1>
+<p>Durum: {{ order.get_status_display }}</p>
+
+<h3>Kargo Durumu</h3>
+<ul>
+  <li>{% if order.status in "CREATED PAID SHIPPED DELIVERED RETURNED".split %}✅{% else %}⬜{% endif %} Sipariş Alındı (CREATED)</li>
+  <li>{% if order.status in "PAID SHIPPED DELIVERED RETURNED".split %}✅{% else %}⬜{% endif %} Ödeme Alındı (PAID)</li>
+  <li>{% if order.status in "SHIPPED DELIVERED RETURNED".split %}✅{% else %}⬜{% endif %} Kargoya Verildi (SHIPPED)</li>
+  <li>{% if order.status in "DELIVERED RETURNED".split %}✅{% else %}⬜{% endif %} Teslim Edildi (DELIVERED)</li>
+  <li>{% if order.status == "RETURNED" %}✅{% else %}⬜{% endif %} İade Edildi (RETURNED)</li>
+</ul>
+<p>Adres: {{ order.address }}</p>
+
+<h3>Ürünler</h3>
+<ul>
+  {% for item in order.items.all %}
+    <li>{{ item.product.title }} - {{ item.qty }} adet ({{ item.price_at_purchase }} TL)</li>
+  {% endfor %}
+</ul>
+{% if order.status == "DELIVERED" %}
+  <p><a href="{% url 'order_return' order.id %}">↩️ İade Et</a></p>
+{% endif %}
+<p><a href="{% url 'product_list' %}">Ana sayfaya dön</a></p>

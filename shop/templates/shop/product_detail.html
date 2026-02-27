@@ -1,0 +1,15 @@
+<h1>{{ product.title }}</h1>
+
+<p>{{ product.description }}</p>
+<p>Fiyat: {{ product.price }} TL</p>
+<p>Stok: {{ product.stock }}</p>
+
+<form method="post" action="{% url 'cart_add' product.id %}">
+  {% csrf_token %}
+  <button type="submit">Sepete Ekle</button>
+</form>
+
+<p style="margin-top:10px;">
+  <a href="{% url 'cart_detail' %}">🛒 Sepete Git</a> |
+  <a href="{% url 'product_list' %}">← Ürünlere dön</a>
+</p>

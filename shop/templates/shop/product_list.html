@@ -1,0 +1,30 @@
+<form method="get" style="margin-bottom:15px;">
+  <input type="text" name="q" placeholder="Ürün ara..." value="{{ q }}">
+  <label>
+    <input type="checkbox" name="in_stock" value="1" {% if in_stock %}checked{% endif %}>
+    Sadece stokta olanlar
+  </label>
+  <button type="submit">Ara</button>
+</form>
+
+{% if messages %}
+  {% for message in messages %}
+    <p>{{ message }}</p>
+  {% endfor %}
+{% endif %}<h1>Ürünler</h1>
+
+<p><a href="{% url 'cart_detail' %}">🛒 Sepete Git</a></p>
+
+{% for product in products %}
+  <div style="border:1px solid #ddd; padding:10px; margin:10px 0;">
+<h3><a href="{% url 'product_detail' product.id %}">{{ product.title }}</a></h3>
+    <p>{{ product.description }}</p>
+    <p>Fiyat: {{ product.price }} TL</p>
+    <p>Stok: {{ product.stock }}</p>
+
+    <form method="post" action="{% url 'cart_add' product.id %}">
+      {% csrf_token %}
+      <button type="submit">Sepete Ekle</button>
+    </form>
+  </div>
+{% endfor %}
