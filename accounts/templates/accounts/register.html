@@ -1,0 +1,31 @@
+{% extends "shop/base.html" %}
+{% block title %}Kayıt Ol{% endblock %}
+
+{% block content %}
+<h2>Kayıt Ol</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label>Kullanıcı Adı</label>
+        <input class="form-control" name="username" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Email</label>
+        <input class="form-control" name="email" type="email">
+    </div>
+
+    <div class="mb-3">
+        <label>Şifre</label>
+        <input class="form-control" name="password1" type="password" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Şifre Tekrar</label>
+        <input class="form-control" name="password2" type="password" required>
+    </div>
+
+    <button class="btn btn-warning">Kayıt Ol</button>
+</form>
+{% endblock %}

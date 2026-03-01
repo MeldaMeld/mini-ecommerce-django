@@ -1,0 +1,24 @@
+{% extends "shop/base.html" %}
+{% block title %}Siparişlerim{% endblock %}
+
+{% block content %}
+<h2>Siparişlerim</h2>
+
+{% if orders %}
+    <ul class="list-group">
+        {% for o in orders %}
+        <li class="list-group-item d-flex justify-content-between">
+            <div>
+                Sipariş #{{ o.id }}
+                <small class="text-muted">{{ o.created_at }}</small>
+            </div>
+            <span class="badge bg-dark">{{ o.get_status_display }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <div class="alert alert-info">
+        Henüz siparişiniz yok.
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,10 +1,86 @@
-<h1>Checkout</h1>
+{% extends "shop/base.html" %}
+{% block title %}Ödeme | MiniShop{% endblock %}
 
-<p><a href="{% url 'cart_detail' %}">← Sepete dön</a></p>
+{% block content %}
+<h1 class="h3 mb-3">Ödeme</h1>
 
-<form method="post">
-  {% csrf_token %}
-  <label>Adres:</label><br>
-  <textarea name="address" rows="4" cols="40"></textarea><br><br>
-  <button type="submit">Siparişi Oluştur</button>
-</form>
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <form method="post">
+          {% csrf_token %}
+
+          <h5 class="mb-2">Teslimat Adresi</h5>
+          <textarea class="form-control mb-3" name="address" rows="3" placeholder="Adres..." required></textarea>
+
+          <h5 class="mb-2">Kart Bilgileri (Demo)</h5>
+
+          <div class="mb-2">
+            <label class="form-label">Kart Üzerindeki İsim</label>
+            <input class="form-control" name="card_name" required>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Kart Numarası</label>
+            <input class="form-control" name="card_number" placeholder="1111 2222 3333 4444" required>
+          </div>
+
+          <div class="row g-2">
+            <div class="col-md-6">
+              <label class="form-label">Son Kullanma (AA/YY)</label>
+              <input class="form-control" name="exp" placeholder="12/28" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">CVV</label>
+              <input class="form-control" name="cvv" placeholder="123" required>
+            </div>
+          </div>
+
+          <button class="btn btn-warning btn-lg w-100 mt-3" type="submit">
+            ✅ Ödemeyi Tamamla
+          </button>
+
+          <div class="text-muted small mt-2">
+            Bu sayfa demo amaçlıdır, gerçek ödeme alınmaz.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="mb-3">Sipariş Özeti</h5>
+
+        {% for it in items %}
+          <div class="d-flex justify-content-between">
+            <div>{{ it.product.title }} ({{ it.size }}) × {{ it.qty }}</div>
+            <div>{{ it.line_total }} TL</div>
+          </div>
+        {% endfor %}
+
+        <hr>
+        <div class="d-flex justify-content-between">
+          <strong>Ara Toplam</strong>
+          <strong>{{ subtotal }} TL</strong>
+        </div>
+
+        {% if d_first and d_first > 0 %}
+        <div class="d-flex justify-content-between text-success">
+          <div>İlk Sipariş %10</div>
+          <div>-{{ d_first }} TL</div>
+        </div>
+        {% endif %}
+
+        <hr>
+        <div class="d-flex justify-content-between fs-5">
+          <strong>Genel Toplam</strong>
+          <strong>{{ grand_total }} TL</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

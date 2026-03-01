@@ -1,15 +1,56 @@
-<h1>{{ product.title }}</h1>
+{% extends "shop/base.html" %}
+{% block title %}{{ product.title }} | MiniShop{% endblock %}
 
-<p>{{ product.description }}</p>
-<p>Fiyat: {{ product.price }} TL</p>
-<p>Stok: {{ product.stock }}</p>
+{% block content %}
+<a class="btn btn-link px-0 mb-3" href="{% url 'product_list' %}">← Ürünlere dön</a>
+
+<div class="card shadow-sm overflow-hidden">
+  {% if product.image_url %}
+    <img src="{{ product.image_url }}" class="card-img-top" style="height:260px; object-fit:cover;" alt="{{ product.title }}">
+  {% endif %}
+  <div class="card-body">
+    <h1 class="h4">{{ product.title }}</h1>
+    <p class="text-muted">{{ product.description }}</p>
+
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <span class="fs-4 fw-bold">{{ product.price }} <span class="text-muted fs-6">TL</span></span>
+      {% if product.stock > 0 %}
+        <span class="badge bg-success">Stok: {{ product.stock }}</span>
+      {% else %}
+        <span class="badge bg-secondary">Stok yok</span>
+      {% endif %}
+    </div>
 
 <form method="post" action="{% url 'cart_add' product.id %}">
   {% csrf_token %}
-  <button type="submit">Sepete Ekle</button>
-</form>
 
-<p style="margin-top:10px;">
-  <a href="{% url 'cart_detail' %}">🛒 Sepete Git</a> |
-  <a href="{% url 'product_list' %}">← Ürünlere dön</a>
-</p>
+  <!-- 🔥 Beden seçimi buraya eklendi -->
+  <div class="mb-3">
+    <label class="form-label fw-semibold">Beden</label>
+    <select class="form-select" name="size" required>
+      <option value="">Seçiniz</option>
+
+      {% for ps in product.sizes.all %}
+        <option value="{{ ps.size }}" {% if ps.stock == 0 %}disabled{% endif %}>
+          {{ ps.size }}
+          {% if ps.stock == 0 %}
+            (Stok yok)
+          {% else %}
+            (Stok: {{ ps.stock }})
+          {% endif %}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <button class="btn btn-warning" type="submit">
+    Sepete Ekle
+  </button>
+
+  <a class="btn btn-outline-dark ms-2" href="{% url 'cart_detail' %}">
+    Sepete Git
+  </a>
+</form>
+  </div>
+</div>
+{% endblock %}

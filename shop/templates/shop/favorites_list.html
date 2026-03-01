@@ -1,0 +1,40 @@
+{% extends "shop/base.html" %}
+{% block title %}Favorilerim | MiniShop{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h1 class="h3 mb-0">❤️ Favorilerim</h1>
+  <a class="btn btn-outline-dark" href="{% url 'product_list' %}">Ürünlere dön</a>
+</div>
+
+{% if products %}
+  <div class="row g-3">
+    {% for product in products %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm overflow-hidden product-card">
+          {% if product.image_url %}
+            <img src="{{ product.image_url }}" class="card-img-top" style="height:180px; object-fit:cover;" alt="{{ product.title }}">
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">
+              <a class="text-decoration-none" href="{% url 'product_detail' product.id %}">
+                {{ product.title }}
+              </a>
+            </h5>
+            <div class="fs-5 fw-bold">{{ product.price }} <span class="text-muted fs-6">TL</span></div>
+          </div>
+          <div class="card-footer bg-white border-0 pb-3 d-flex gap-2">
+            <a class="btn btn-warning w-100" href="{% url 'product_detail' product.id %}">Detay</a>
+            <form method="post" action="{% url 'favorite_toggle' product.id %}">
+              {% csrf_token %}
+              <button class="btn btn-outline-danger" type="submit">Kaldır</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="alert alert-info">Henüz favorin yok.</div>
+{% endif %}
+{% endblock %}

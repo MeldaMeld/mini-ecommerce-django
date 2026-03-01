@@ -1,0 +1,21 @@
+{% extends "shop/base.html" %}
+{% block title %}Giriş Yap{% endblock %}
+
+{% block content %}
+<h2>Giriş Yap</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label>Kullanıcı Adı</label>
+        <input class="form-control" name="username" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Şifre</label>
+        <input class="form-control" name="password" type="password" required>
+    </div>
+
+    <button class="btn btn-warning">Giriş Yap</button>
+</form>
+{% endblock %}
